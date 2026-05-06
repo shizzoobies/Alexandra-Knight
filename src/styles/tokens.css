@@ -1,0 +1,13 @@
+/* Alexandra Knight design tokens.
+   Placeholder palette and fonts. Darker, moodier register than the Hart side.
+   Swap once Alex provides branding direction. */
+
+:root {
+  --color-page: 14 12 18;
+  --color-ink: 235 230 240;
+  --color-accent: 168 85 138;
+  --color-muted: 150 140 165;
+
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
