@@ -1,0 +1,216 @@
+{
+  "display_name": "Alexandra Knight",
+  "tagline": "Where desire meets the darkness.",
+  "series": {
+    "the-keep": {
+      "name": "The Keep",
+      "books": [
+        {
+          "number": 1,
+          "title": "In Plain Sight",
+          "status": "live",
+          "release_date": "2026-05-04",
+          "cover": "covers/in-plain-sight.jpg"
+        },
+        {
+          "number": 2,
+          "title": "Off the Record",
+          "status": "preorder",
+          "release_date": "2026-05-14",
+          "cover": "covers/off-the-record.jpg"
+        },
+        {
+          "number": 3,
+          "title": "Under Contract",
+          "status": "preorder",
+          "release_date": "2026-05-21",
+          "cover": "covers/under-contract.jpg"
+        },
+        {
+          "number": 4,
+          "title": "Hold the Line",
+          "status": "preorder",
+          "release_date": "2026-05-28",
+          "cover": "covers/hold-the-line.jpg"
+        }
+      ]
+    },
+    "the-hoard": {
+      "name": "The Hoard",
+      "books": [
+        {
+          "title": "What She Inherited",
+          "status": "live",
+          "release_date": "2026-04-21",
+          "cover": "covers/what-she-inherited.jpg"
+        },
+        {
+          "title": "What They Guard",
+          "status": "live",
+          "release_date": "2026-04-21",
+          "cover": "covers/what-they-guard.jpg"
+        },
+        {
+          "title": "What the Mountain Knows",
+          "status": "live",
+          "release_date": "2026-04-21",
+          "cover": "covers/what-the-mountain-knows.jpg"
+        },
+        {
+          "title": "What Fire Makes",
+          "status": "preorder",
+          "release_date": "2026-05-11",
+          "cover": "covers/what-fire-makes.jpg"
+        },
+        {
+          "title": "What Holds",
+          "status": "preorder",
+          "release_date": "2026-05-18",
+          "cover": "covers/what-holds.jpg"
+        }
+      ]
+    },
+    "wild-claim": {
+      "name": "Wild Claim",
+      "subtitle": "A Reverse Harem Paranormal Shifter Romance",
+      "books": [
+        {
+          "title": "What Holds in Winter",
+          "status": "live",
+          "release_date": "2026-04-20",
+          "cover": "covers/what-holds-in-winter.jpg"
+        },
+        {
+          "title": "What Comes in Summer",
+          "status": "live",
+          "release_date": "2026-04-20",
+          "cover": "covers/what-comes-in-summer.jpg"
+        },
+        {
+          "title": "What Runs Before Dawn",
+          "status": "live",
+          "release_date": "2026-04-20",
+          "cover": "covers/what-runs-before-dawn.jpg"
+        },
+        {
+          "title": "What Breaks in Spring",
+          "status": "live",
+          "release_date": "2026-04-20",
+          "cover": "covers/what-breaks-in-spring.jpg"
+        },
+        {
+          "title": "What Comes Home",
+          "subtitle": "Series Finale",
+          "status": "live",
+          "release_date": "2026-04-20",
+          "cover": "covers/what-comes-home.jpg"
+        }
+      ]
+    },
+    "courts-of-ruin": {
+      "name": "Courts of Ruin",
+      "books": [
+        {
+          "title": "A Bargain in Blood",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/a-bargain-in-blood.png"
+        },
+        {
+          "title": "A Crown of Thorns",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/a-crown-of-thorns.png"
+        },
+        {
+          "title": "A Silence Between Stars",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/a-silence-between-stars.png"
+        },
+        {
+          "title": "A Ruin of Courts",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/a-ruin-of-courts.png"
+        },
+        {
+          "title": "A Debt in Darkness",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/a-debt-in-darkness.png"
+        }
+      ]
+    },
+    "claimed-by-darkness": {
+      "name": "Claimed by Darkness",
+      "books": [
+        {
+          "title": "What the Stone Holds",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/what-the-stone-holds.png"
+        },
+        {
+          "title": "What We Are in the Dark",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/what-we-are-in-the-dark.png"
+        },
+        {
+          "title": "What the Tide Erases",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/what-the-tide-erases.png"
+        },
+        {
+          "title": "What the Blood Remembers",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/what-the-blood-remembers.png"
+        },
+        {
+          "title": "What the Dark Keeps",
+          "status": "live",
+          "release_date": "2026-04-06",
+          "cover": "covers/what-the-dark-keeps.png"
+        }
+      ]
+    },
+    "hollow-thorns-academy": {
+      "name": "Hollow Thorns Academy",
+      "books": [
+        {
+          "title": "What Hunters Know",
+          "status": "live",
+          "release_date": "2026-04-13",
+          "cover": "covers/what-hunters-know.png"
+        },
+        {
+          "title": "What Hunters Choose",
+          "status": "preorder",
+          "release_date": "2026-05-09",
+          "cover": "covers/what-hunters-choose.png"
+        },
+        {
+          "title": "What Hunters Become",
+          "status": "preorder",
+          "release_date": "2026-05-16",
+          "cover": "covers/what-hunters-become.png"
+        },
+        {
+          "title": "What Hunters Miss",
+          "status": "live",
+          "release_date": "2026-04-13",
+          "cover": "covers/what-hunters-miss.png"
+        },
+        {
+          "title": "What Hunters Bury",
+          "status": "live",
+          "release_date": "2026-04-13",
+          "cover": "covers/what-hunters-bury.png"
+        }
+      ]
+    }
+  }
+}
