@@ -1,16 +1,126 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <BaseLayout title="Alexandra Knight">
-  <h1 class="text-4xl">Step into the dark.</h1>
-  <p class="mt-4 text-lg">
-    Paranormal reverse harem. Atmosphere first, tension always. Join the list for
-    bonus chapters and the things that never make it into the books.
-  </p>
-  <p class="mt-6">
-    <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/members`} class="text-accent underline">
-      Join the reader list
-    </a>
-  </p>
+  <!-- Hero -->
+  <section class="relative min-h-[80vh] flex items-center justify-center -mt-32 pt-32">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background z-10"></div>
+      <div class="w-full h-full bg-gradient-to-br from-surface-container-lowest via-primary-container/40 to-surface-container-low"></div>
+    </div>
+    <div class="relative z-20 text-center px-margin-mobile max-w-4xl mx-auto py-stack-lg">
+      <h1 class="font-headline-xl text-headline-xl text-on-surface mb-stack-md leading-none tracking-tight">
+        Step Into the <span class="text-primary italic">Shadows</span> of Romance
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-2xl mx-auto opacity-90">
+        Where desire meets the darkness. Immerse yourself in the captivating worlds of reverse harem romance penned by Alexandra Knight.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-stack-md justify-center">
+        <a href={`${base}/members`} class="bg-primary-container text-on-primary-container px-stack-lg py-4 rounded-xl font-bold text-lg hover:scale-105 transition-transform shadow-[0_0_30px_rgba(74,4,4,0.4)]">
+          Join the Inner Circle
+        </a>
+        <a href={`${base}/books`} class="border border-primary/40 text-primary px-stack-lg py-4 rounded-xl font-bold text-lg hover:bg-primary/5 transition-colors">
+          Explore Books
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="aura-divider mx-auto w-3/4 my-stack-lg"></div>
+
+  <!-- Latest Release Spotlight -->
+  <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+      <div class="lg:col-span-5 relative group">
+        <div class="absolute -inset-4 bg-primary/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="relative aspect-[2/3] w-full max-w-md mx-auto shadow-2xl rounded-lg overflow-hidden border border-outline-variant/20 bg-gradient-to-br from-primary-container via-surface-container-high to-surface-container-lowest flex items-center justify-center">
+          <div class="text-center px-stack-md">
+            <p class="font-label-sm text-label-sm uppercase tracking-widest text-primary opacity-70 mb-stack-sm">Forbidden Bonds</p>
+            <h3 class="font-headline-lg text-headline-lg text-on-surface italic">The Crimson Veil</h3>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-stack-md">
+        <div class="flex items-center gap-stack-sm flex-wrap">
+          <span class="bg-secondary-container text-on-secondary-container px-stack-sm py-1 rounded-full font-label-sm uppercase tracking-widest">New Release</span>
+          <span class="text-tertiary font-label-sm uppercase tracking-widest">• Forbidden Bonds Series</span>
+        </div>
+        <h2 class="font-headline-xl text-headline-xl text-on-surface">The Crimson Veil</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          Four men, one secret, and a fate sealed in blood. When Elena inherits her family's ancestral estate, she never expected to find herself at the center of an ancient rivalry. Can she survive the shadows that want to claim her, or will she lose herself to the men who haunt her dreams?
+        </p>
+        <div class="flex flex-wrap gap-stack-sm py-stack-sm">
+          <span class="px-3 py-1 bg-surface-container-high border border-outline-variant/30 text-on-surface-variant text-sm font-medium rounded">Reverse Harem</span>
+          <span class="px-3 py-1 bg-surface-container-high border border-outline-variant/30 text-on-surface-variant text-sm font-medium rounded">Enemies to Lovers</span>
+          <span class="px-3 py-1 bg-surface-container-high border border-outline-variant/30 text-on-surface-variant text-sm font-medium rounded">Gothic Mystery</span>
+        </div>
+        <div class="flex gap-stack-md pt-stack-md flex-wrap">
+          <a href={`${base}/books`} class="bg-primary-container text-primary px-stack-lg py-4 rounded-lg font-bold flex items-center gap-2 hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            Buy Now
+          </a>
+          <a href={`${base}/blog`} class="border border-outline text-on-surface px-stack-lg py-4 rounded-lg font-medium hover:bg-surface-variant transition-colors">
+            Read Sample
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inner Circle (Newsletter) Bento Grid -->
+  <section class="bg-surface-container-lowest py-stack-lg border-y border-outline-variant/5">
+    <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <div class="text-center mb-stack-lg">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">The Inner Circle</h2>
+        <p class="text-on-surface-variant font-body-md">Exclusive access to the secrets behind the stories.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <div class="glass-panel p-stack-md rounded-xl space-y-stack-sm">
+          <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+          <h3 class="font-headline-md text-headline-md text-on-surface">Deleted Scenes</h3>
+          <p class="text-on-surface-variant font-body-md opacity-80">Access steamy scenes and alternate endings that never made it into the books.</p>
+        </div>
+        <div class="glass-panel p-stack-md rounded-xl space-y-stack-sm">
+          <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">event</span>
+          <h3 class="font-headline-md text-headline-md text-on-surface">Early Updates</h3>
+          <p class="text-on-surface-variant font-body-md opacity-80">Be the first to know about cover reveals, release dates, and upcoming series.</p>
+        </div>
+        <div class="glass-panel p-stack-md rounded-xl space-y-stack-sm">
+          <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+          <h3 class="font-headline-md text-headline-md text-on-surface">Secret Giveaways</h3>
+          <p class="text-on-surface-variant font-body-md opacity-80">Exclusive monthly signed copies and character art raffles for subscribers only.</p>
+        </div>
+      </div>
+      <form class="mt-stack-lg max-w-xl mx-auto glass-panel p-stack-md rounded-2xl flex flex-col sm:flex-row gap-4" action={`${base}/members`} method="get">
+        <input class="flex-grow bg-transparent border-b border-outline text-on-surface focus:outline-none focus:border-primary px-4 py-2 placeholder:opacity-50" placeholder="Your darkest email address..." type="email" name="email" />
+        <button class="bg-primary text-on-primary px-stack-lg py-3 rounded-lg font-bold hover:scale-95 transition-transform" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- About Teaser -->
+  <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg overflow-hidden">
+    <div class="flex flex-col md:flex-row gap-stack-lg items-center">
+      <div class="w-full md:w-1/2 space-y-stack-md order-2 md:order-1">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">The Woman Behind the <span class="text-primary italic">Veil</span></h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          Alexandra Knight resides in a world of candlelight and old ink. A lifelong romantic with a penchant for the dark and dangerous, she spends her nights crafting intricate tales where the heroes are many and the love is eternal. Her stories are designed to pull you from reality and hold you captive in a realm of high stakes and deeper desires.
+        </p>
+        <a class="inline-flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all" href={`${base}/about`}>
+          Uncover More <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+      <div class="w-full md:w-1/2 order-1 md:order-2">
+        <div class="relative w-full aspect-square max-w-md mx-auto">
+          <div class="absolute inset-0 bg-primary/10 rounded-full blur-3xl"></div>
+          <div class="relative w-full h-full rounded-full overflow-hidden border-2 border-outline-variant/30 bg-gradient-to-br from-surface-container-lowest via-primary-container/30 to-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary opacity-30" style="font-size: 96px;">portrait</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,8 +1,71 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+
+const series = [
+  {
+    name: "The Midnight Court",
+    status: "Complete",
+    statusVariant: "secondary",
+    books: [
+      { title: "Vows of Velvet", subtitle: "Book One • Released 2024", available: true },
+      { title: "Kingdom of Ashes", subtitle: "Book Two • Released 2025", available: true },
+      { title: "Queen of Shadows", subtitle: "Book Three • Released 2025", available: true }
+    ]
+  },
+  {
+    name: "Shadow Legacy Duet",
+    status: "In Progress",
+    statusVariant: "tertiary",
+    books: [
+      { title: "Legacy of Dust", subtitle: "Book One • Released 2026", available: true },
+      { title: "Legacy of Blood", subtitle: "Book Two • Coming Winter 2026", available: false }
+    ]
+  },
+  {
+    name: "Forbidden Bonds",
+    status: "New Release",
+    statusVariant: "primary",
+    books: [
+      { title: "The Crimson Veil", subtitle: "Book One • Releasing 2026", available: true }
+    ]
+  }
+];
+
+const variantClass = {
+  secondary: "bg-secondary-container text-on-secondary-container",
+  tertiary: "bg-tertiary-container text-on-tertiary-container",
+  primary: "bg-primary-container text-on-primary-container"
+};
 ---
 
 <BaseLayout title="Books | Alexandra Knight">
-  <h1 class="text-3xl">Series</h1>
-  <p class="mt-4 text-muted">Catalog goes here. Phase 2 wires this to the API.</p>
+  <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <div class="flex flex-col items-center mb-stack-lg text-center">
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-stack-sm">The Catalog</span>
+      <h1 class="font-headline-xl text-headline-xl mb-4">Complete Bibliography</h1>
+      <p class="text-on-surface-variant max-w-2xl font-body-md italic">"Every story is a staircase into a new obsession. Explore the worlds I've built, one series at a time."</p>
+    </div>
+    <div class="space-y-stack-lg">
+      {series.map((s) => (
+        <div class="flex flex-col gap-stack-md">
+          <div class="flex items-center gap-stack-sm flex-wrap">
+            <h2 class="font-headline-lg text-headline-lg text-primary">{s.name}</h2>
+            <div class="h-px flex-grow bg-outline-variant/30 min-w-[40px]"></div>
+            <span class:list={["px-3 py-1 rounded-full text-label-sm uppercase tracking-widest", variantClass[s.statusVariant]]}>{s.status}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-unit">
+            {s.books.map((b) => (
+              <div class:list={["glass-card p-gutter rounded-lg flex justify-between items-center group transition-all", b.available ? "cursor-pointer hover:border-primary/40" : "opacity-60 border-dashed"]}>
+                <div>
+                  <h3 class="font-headline-md text-headline-md text-on-surface">{b.title}</h3>
+                  <p class="text-label-sm text-on-surface-variant uppercase tracking-widest mt-1">{b.subtitle}</p>
+                </div>
+                <span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">{b.available ? "auto_stories" : "lock"}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
 </BaseLayout>

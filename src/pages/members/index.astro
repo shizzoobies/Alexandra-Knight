@@ -2,10 +2,71 @@
 import BaseLayout from "~/layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Members | Alexandra Knight">
-  <h1 class="text-3xl">Members</h1>
-  <p class="mt-4">
-    Phase 2 hooks signup, double opt-in, and gated content here. Today this page
-    is a placeholder so navigation resolves.
-  </p>
+<BaseLayout title="Exclusive | Alexandra Knight">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+    <div class="lg:col-span-6 flex flex-col gap-stack-md text-center lg:text-left">
+      <div class="flex flex-col gap-unit">
+        <span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em]">Exclusive Offer</span>
+        <h1 class="font-headline-xl text-headline-xl text-on-surface">Get the prequel that started it all.</h1>
+      </div>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+        Dive into the dark, seductive origins of the Knight world. Join the newsletter to unlock this exclusive story for free and be the first to receive secret chapters and updates.
+      </p>
+      <form class="flex flex-col gap-stack-sm mt-stack-sm max-w-md mx-auto lg:mx-0">
+        <div class="relative group">
+          <input class="w-full bg-transparent border-b border-outline py-4 px-2 focus:outline-none focus:border-primary transition-all duration-300 placeholder:text-outline-variant font-body-md text-on-surface" placeholder="Name" type="text" />
+        </div>
+        <div class="relative group">
+          <input class="w-full bg-transparent border-b border-outline py-4 px-2 focus:outline-none focus:border-primary transition-all duration-300 placeholder:text-outline-variant font-body-md text-on-surface" placeholder="Email Address" type="email" />
+        </div>
+        <button class="mt-stack-md bg-primary-container text-primary py-5 px-stack-md font-headline-md text-headline-md tracking-tight hover:opacity-90 active:scale-95 transition-all shadow-[0px_8px_40px_rgba(74,4,4,0.3)] rounded-lg" type="submit">
+          Claim My Free Story
+        </button>
+      </form>
+      <div class="flex items-center gap-stack-sm justify-center lg:justify-start opacity-60">
+        <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        <span class="font-label-sm">No spam. Only dark romance.</span>
+      </div>
+    </div>
+    <div class="lg:col-span-6 relative flex justify-center py-stack-md">
+      <div class="absolute inset-0 bg-primary/5 blur-[120px] rounded-full"></div>
+      <div class="relative glass-panel p-4 shadow-[0px_20px_60px_rgba(0,0,0,0.8)] border border-primary/20 rotate-2 hover:rotate-0 transition-transform duration-700 max-w-sm rounded-lg">
+        <div class="w-full aspect-[2/3] bg-gradient-to-br from-primary-container via-surface-container-high to-surface-container-lowest flex items-center justify-center shadow-2xl rounded">
+          <div class="text-center px-stack-md">
+            <p class="font-label-sm uppercase tracking-widest text-primary opacity-70 mb-stack-sm">Prequel Novella</p>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface italic">Shadows of Desire</h2>
+          </div>
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-surface-container-highest px-6 py-4 border border-outline-variant/30 flex items-center gap-2 rounded-lg">
+          <span class="material-symbols-outlined text-primary">auto_stories</span>
+          <span class="font-label-sm uppercase">Prequel Novella</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-stack-lg">
+    <div class="aura-divider"></div>
+  </div>
+
+  <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg w-full">
+    <h2 class="font-headline-lg text-headline-lg text-center mb-stack-md">Why You Need This Story</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      <div class="glass-panel p-stack-md flex flex-col gap-unit rounded-lg">
+        <span class="material-symbols-outlined text-primary text-4xl mb-stack-sm">history_edu</span>
+        <h3 class="font-headline-md text-headline-md">The Origins</h3>
+        <p class="text-on-surface-variant font-body-md">Learn the truth behind the Knight dynasty and the secrets that haunt their bloodline.</p>
+      </div>
+      <div class="glass-panel p-stack-md flex flex-col gap-unit rounded-lg">
+        <span class="material-symbols-outlined text-primary text-4xl mb-stack-sm">sentiment_content</span>
+        <h3 class="font-headline-md text-headline-md">Exclusive Trope</h3>
+        <p class="text-on-surface-variant font-body-md">Featuring the highly requested enemies-to-dark-lovers dynamic that won't be seen anywhere else.</p>
+      </div>
+      <div class="glass-panel p-stack-md flex flex-col gap-unit rounded-lg">
+        <span class="material-symbols-outlined text-primary text-4xl mb-stack-sm">loyalty</span>
+        <h3 class="font-headline-md text-headline-md">Fan Favorite</h3>
+        <p class="text-on-surface-variant font-body-md">Voted as the most immersive prequel by thousands of early readers in the inner circle.</p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

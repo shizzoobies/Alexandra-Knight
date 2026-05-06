@@ -8,23 +8,60 @@ interface Props {
 }
 
 const { title, description = "Alexandra Knight, paranormal reverse harem" } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <!doctype html>
-<html lang="en">
+<html class="dark" lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    />
   </head>
-  <body class="min-h-screen">
+  <body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
     <Nav />
-    <main class="max-w-3xl mx-auto px-6 py-12">
+    <main class="pt-32 pb-stack-lg">
       <slot />
     </main>
-    <footer class="max-w-3xl mx-auto px-6 py-8 text-sm text-muted">
-      &copy; {new Date().getFullYear()} Alexandra Knight
+    <footer class="bg-surface-container-lowest w-full py-stack-lg border-t border-outline-variant/10">
+      <div class="flex flex-col items-center gap-stack-md px-margin-desktop max-w-container-max mx-auto">
+        <a class="font-headline-md text-headline-md text-primary" href={`${base}/`}>Alexandra Knight</a>
+        <div class="flex flex-wrap justify-center gap-stack-md">
+          <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Privacy Policy</a>
+          <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Terms of Service</a>
+          <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Contact</a>
+          <a class="text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#">Press Kit</a>
+        </div>
+        <div class="flex gap-stack-sm mt-stack-sm">
+          <a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#" aria-label="Instagram">
+            <span class="material-symbols-outlined">alternate_email</span>
+          </a>
+          <a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#" aria-label="Newsletter">
+            <span class="material-symbols-outlined">mail</span>
+          </a>
+          <a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#" aria-label="Favorites">
+            <span class="material-symbols-outlined">favorite</span>
+          </a>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant opacity-60 mt-stack-sm">
+          &copy; {new Date().getFullYear()} Alexandra Knight. All rights reserved.
+        </p>
+      </div>
     </footer>
   </body>
 </html>
+
+<style is:global>
+  .rounded-full { border-radius: 9999px !important; }
+</style>
