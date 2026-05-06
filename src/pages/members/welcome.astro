@@ -1,0 +1,66 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+const apiUrl = import.meta.env.PUBLIC_API_URL ?? "http://localhost:4000";
+---
+
+<BaseLayout title="Welcome | Alexandra Knight">
+  <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center space-y-stack-md">
+    <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Welcome</span>
+
+    <div id="loading">
+      <h1 class="font-headline-xl text-headline-xl italic">Stepping inside…</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant">One moment while we unlock the prequel.</p>
+    </div>
+
+    <div id="success" class="hidden space-y-stack-md">
+      <h1 class="font-headline-xl text-headline-xl italic">You're in the Inner Circle.</h1>
+      <div class="aura-divider w-1/2 mx-auto"></div>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">The prequel is yours. Watch your inbox for the next chapter from the shadows.</p>
+      <a id="magnet-link" href="#" class="inline-block bg-primary-container text-on-primary-container px-stack-lg py-4 rounded-xl font-bold hover:scale-105 transition-transform shadow-[0_0_30px_rgba(74,4,4,0.4)]">Download the Prequel</a>
+    </div>
+
+    <div id="failure" class="hidden space-y-stack-md">
+      <h1 class="font-headline-xl text-headline-xl italic">The link expired.</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Confirmation links last 24 hours. Sign up again and we'll send a fresh one.</p>
+      <p><a href="../" class="text-primary underline">Back to signup</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ apiUrl }}>
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get("token");
+  const loading = document.getElementById("loading");
+  const success = document.getElementById("success");
+  const failure = document.getElementById("failure");
+  const magnetLink = document.getElementById("magnet-link");
+
+  function show(el) {
+    [loading, success, failure].forEach((n) => n?.classList.add("hidden"));
+    el?.classList.remove("hidden");
+  }
+
+  if (!token) {
+    show(failure);
+  } else {
+    fetch(`${apiUrl}/confirm`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token })
+    })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`confirm_${r.status}`);
+        const data = await r.json();
+        if (data.magnet_url) {
+          magnetLink.href = data.magnet_url;
+        } else {
+          magnetLink.classList.add("opacity-50", "pointer-events-none");
+          magnetLink.textContent = "Prequel (coming soon)";
+        }
+        window.history.replaceState({}, "", window.location.pathname);
+        show(success);
+      })
+      .catch(() => show(failure));
+  }
+</script>

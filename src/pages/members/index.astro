@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+const apiUrl = import.meta.env.PUBLIC_API_URL ?? "http://localhost:4000";
 ---
 
 <BaseLayout title="Exclusive | Alexandra Knight">
@@ -12,17 +13,27 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
       <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
         Dive into the dark, seductive origins of the Knight world. Join the newsletter to unlock this exclusive story for free and be the first to receive secret chapters and updates.
       </p>
-      <form class="flex flex-col gap-stack-sm mt-stack-sm max-w-md mx-auto lg:mx-0">
-        <div class="relative group">
-          <input class="w-full bg-transparent border-b border-outline py-4 px-2 focus:outline-none focus:border-primary transition-all duration-300 placeholder:text-outline-variant font-body-md text-on-surface" placeholder="Name" type="text" />
-        </div>
-        <div class="relative group">
-          <input class="w-full bg-transparent border-b border-outline py-4 px-2 focus:outline-none focus:border-primary transition-all duration-300 placeholder:text-outline-variant font-body-md text-on-surface" placeholder="Email Address" type="email" />
-        </div>
-        <button class="mt-stack-md bg-primary-container text-primary py-5 px-stack-md font-headline-md text-headline-md tracking-tight hover:opacity-90 active:scale-95 transition-all shadow-[0px_8px_40px_rgba(74,4,4,0.3)] rounded-lg" type="submit">
-          Claim My Free Story
-        </button>
-      </form>
+
+      <div id="signup-state" class="space-y-stack-sm">
+        <form id="signup-form" class="flex flex-col gap-stack-sm mt-stack-sm max-w-md mx-auto lg:mx-0" novalidate>
+          <div class="relative group">
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="Email Address" class="w-full bg-transparent border-b border-outline py-4 px-2 focus:outline-none focus:border-primary transition-all duration-300 placeholder:text-outline-variant font-body-md text-on-surface" />
+          </div>
+          <button id="submit" type="submit" class="mt-stack-md bg-primary-container text-primary py-5 px-stack-md font-headline-md text-headline-md tracking-tight hover:opacity-90 active:scale-95 transition-all shadow-[0px_8px_40px_rgba(74,4,4,0.3)] rounded-lg disabled:opacity-50">
+            Claim My Free Story
+          </button>
+        </form>
+        <p id="signup-error" class="text-error text-sm hidden"></p>
+      </div>
+
+      <div id="signup-sent" class="hidden glass-card p-stack-md rounded-lg max-w-md mx-auto lg:mx-0">
+        <p class="font-body-md text-on-surface">Check your inbox. Click the link in the email to step inside.</p>
+      </div>
+
+      <div id="already-authed" class="hidden glass-card p-stack-md rounded-lg max-w-md mx-auto lg:mx-0">
+        <p class="font-body-md text-on-surface">You're already in the Inner Circle, <span id="authed-email" class="text-primary"></span>.</p>
+      </div>
+
       <div class="flex items-center gap-stack-sm justify-center lg:justify-start opacity-60">
         <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
         <span class="font-label-sm">No spam. Only dark romance.</span>
@@ -70,3 +81,46 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
     </div>
   </section>
 </BaseLayout>
+
+<script define:vars={{ apiUrl }}>
+  const form = document.getElementById("signup-form");
+  const stateEl = document.getElementById("signup-state");
+  const sentEl = document.getElementById("signup-sent");
+  const authedEl = document.getElementById("already-authed");
+  const authedEmail = document.getElementById("authed-email");
+  const errorEl = document.getElementById("signup-error");
+  const submitBtn = document.getElementById("submit");
+
+  fetch(`${apiUrl}/members/access-check`, { credentials: "include" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data?.ok) {
+        stateEl.classList.add("hidden");
+        authedEmail.textContent = data.email;
+        authedEl.classList.remove("hidden");
+      }
+    })
+    .catch(() => {});
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorEl.classList.add("hidden");
+    submitBtn.disabled = true;
+    const email = document.getElementById("email").value.trim();
+    try {
+      const res = await fetch(`${apiUrl}/signup`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, pen: "alexandra-knight" })
+      });
+      if (!res.ok) throw new Error(`signup_${res.status}`);
+      stateEl.classList.add("hidden");
+      sentEl.classList.remove("hidden");
+    } catch (err) {
+      errorEl.textContent = "Something went wrong. Please try again.";
+      errorEl.classList.remove("hidden");
+      submitBtn.disabled = false;
+    }
+  });
+</script>
